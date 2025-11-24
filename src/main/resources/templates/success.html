@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Donation Status</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #00a99d 0%, #0c857b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .status-card {
+            background: #fff;
+            color: #222;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            padding: 2rem 3rem;
+            max-width: 480px;
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 3.5rem;
+            color: #28a745;
+        }
+        .fail-icon {
+            font-size: 3.5rem;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+<div class="status-card">
+    <div th:if="${message.contains('successful')}" class="success-icon">✅</div>
+    <div th:if="${message.contains('fail')}" class="fail-icon">❌</div>
+    <h3 class="mt-3" th:text="${message}">Thank you! Your donation was successful.</h3>
+    <a href="/donation" class="btn btn-link mt-3">← Make another donation</a>
+</div>
+</body>
+</html>
